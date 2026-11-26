@@ -1,0 +1,23 @@
+import { describe, expect, it } from "vitest";
+import { sayHello } from "../src";
+import { ERROR_MESSAGES } from "../src/assets/error_messages";
+
+
+describe("testing sayHello fn", () => {
+    it("should return 'Hello BOB' whhen 'sayHello(bob)' function is called", () => {
+        const result = sayHello("bob");
+        expect(result).toBe("Hello BOB")
+    });
+    it("should throw an error if I provide a number", () => {
+        expect(() => { sayHello(12) }).toThrow(ERROR_MESSAGES.stringError);
+    })
+    it("should throw an error when given an object", () => {
+        expect(() => { sayHello({ name: "bob", address: "11 rue" }) }).toThrow(ERROR_MESSAGES.stringError);
+    })
+    it("should throw an error when given an array", () => {
+        expect(() => { sayHello([123, "name", false]) }).toThrow(ERROR_MESSAGES.stringError);
+    })
+    it("should throw an error when given a boolean", () => {
+        expect(() => { sayHello(true) }).toThrow(ERROR_MESSAGES.stringError);
+    })
+})
