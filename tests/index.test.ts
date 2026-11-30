@@ -15,7 +15,7 @@ describe("testing sayHello fn", () => {
         [undefined, "undefined value"],
         [{ name: "test one" }, "object passed"],
         [["bob", "mary"], "passed an array"]
-    ])(`throws error: %s, %s. Error message ${ERROR_MESSAGES.stringError}`, (input) => {
+    ])(`throws error: %s, %s. Error message ${ERROR_MESSAGES.stringError}`, (input: unknown, _description: string) => {
         expect(() => sayHello(input)).toThrow(ERROR_MESSAGES.stringError);
     });
     // it("should throw an error if I provide a number", () => {
