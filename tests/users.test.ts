@@ -15,4 +15,15 @@ describe("user related functions", () => {
             name: "Example Name"
         });
     });
+    it("check for object formatiing", () => {
+        const newUser = createUser({
+            avatar: "image.png",
+            email: "example@example.com",
+            name: "Example Name"
+        });
+
+        expect(newUser).toMatchObject({
+            //TODOs
+        });
+    });
 });
