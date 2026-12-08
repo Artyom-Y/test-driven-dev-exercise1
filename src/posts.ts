@@ -4,7 +4,7 @@ export type Post = {
     body: string;
     authorId: number;
     tags: string[];
-    createdAt: string;
+    createdAt?: string;
 }
 
 export function createPost(input: Post) {
