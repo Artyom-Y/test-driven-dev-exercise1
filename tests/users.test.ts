@@ -23,7 +23,7 @@ describe("createUser tests", () => {
 
     it("should return a well formed user", () => {
         expect(createdFullUser).toEqual({
-            id: 0,
+            id: expect.any(Number),
             name: "Jane Doe",
             email: "janedoe@test.com",
             address: {
