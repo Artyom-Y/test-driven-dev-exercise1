@@ -37,7 +37,19 @@ export function createUser(input: userInput): User {
             country: input.address?.country ?? null
         },
         skills: [...(input.skills ?? [])],
-        avatar: input.avatar ?? null
+        avatar: input.avatar ?? null,
+    };
+}
 
-    }
+export function addSkill(user: User, skill: string): User {
+    return { ...user, skills: [...user.skills, skill] }
+}
+
+export function findUserByEmail(users: User[], email: string): User | null {
+    isValidEmail(email);
+    return users.find((user) => user.email === email) ?? null;
+}
+
+export function filterUsersByCountry(users: User[], country: string): User[] {
+    return users.filter((user) => user.address?.country === country);
 }

@@ -4,16 +4,35 @@ export type Post = {
     body: string;
     authorId: number;
     tags: string[];
-    createdAt?: string;
+    createdAt?: string | null;
 }
 
-export function createPost(input: Post) {
+type postInput = {
+    title: string;
+    body: string;
+    authorId: number;
+    tags?: string[];
+}
+
+let nextId = 0;
+
+
+export function createPost(input: postInput): Post {
     return {
-        id: input.id,
+        id: nextId++,
         title: input.title,
         body: input.body,
         authorId: input.authorId,
-        tags: input.tags,
-        createdAt: input.createdAt
-    }
+        tags: [...(input.tags ?? [])],
+        createdAt: new Date().toISOString(),
+    };
 }
+
+export function getPostsByAuthor(posts: Post[], authorId: number): Post[] {
+    return posts.filter((p) => p.authorId === authorId);
+}
+
+export function countPostsByAuthor(posts: Post[], authorId: number): number {
+    return posts.filter((p) => p.authorId === authorId).length;
+}
+

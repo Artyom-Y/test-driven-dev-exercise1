@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createUser } from "../src/users";
+import { addSkill, createUser, filterUsersByCountry, findUserByEmail } from "../src/users";
 
 const fullUser = {
     name: "Jane Doe",
@@ -11,16 +11,16 @@ const fullUser = {
     skills: ["writing", "cooking"],
     avatar: "https://www.svgrepo.com/show/452030/avatar-default.svg"
 }
-
 const simpleUser = {
     name: "Terry",
     email: "terry@test.com"
 }
-const createdFullUser = createUser(fullUser);
 
+const createdFullUser = createUser(fullUser);
 const createdSimpleUser = createUser(simpleUser);
 
-describe("user related functions", () => {
+describe("createUser tests", () => {
+
     it("should return a well formed user", () => {
         expect(createdFullUser).toEqual({
             id: 0,
@@ -82,5 +82,40 @@ describe("user related functions", () => {
     it("check if id is greater than 0", () => {
         expect(createdFullUser.id).toBeGreaterThanOrEqual(0);
     });
-
 });
+
+describe("auxiliary user functions tests", () => {
+    it("adding skill to a user w/o skills is possible", () => {
+        const skilledUser = addSkill(createdSimpleUser, "skiing");
+        expect(skilledUser.skills).toHaveLength(1);
+    })
+
+    it("addSkill doesn't mutate the original user", () => {
+        addSkill(createdFullUser, "devops")
+        expect(createdFullUser.skills).toHaveLength(2);
+    })
+
+    it("findUserByEmail returns Null if user not found", () => {
+        expect(findUserByEmail([createdFullUser, createdSimpleUser], "doesnt@exist.com")).toBeNull();
+    })
+
+    it("findUserByEmail throws if email argument isn't an email (regex test)", () => {
+        expect(() => findUserByEmail([createdFullUser, createdSimpleUser], "notanemail")).toThrow();
+    })
+
+    it("findUserByEmail happy path (existing mail)", () => {
+        expect(findUserByEmail([createdFullUser, createdSimpleUser], "janedoe@test.com")).toEqual(createdFullUser);
+    })
+
+    it("filterUsersByCountry is an empty list if there are no matches", () => {
+        expect(filterUsersByCountry([createdFullUser, createdSimpleUser], "Zimbabwe")).toHaveLength(0);
+    })
+
+    it("filterUsersByCountry is an empty list if no users are provided", () => {
+        expect(filterUsersByCountry([], "Poland")).toHaveLength(0);
+    })
+
+    it("filterUsersByCountry happy path", () => {
+        expect(filterUsersByCountry([createdFullUser, createdSimpleUser], "US")).toEqual([createdFullUser]);
+    })
+})
